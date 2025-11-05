@@ -1,4 +1,3 @@
-// src/storage/localStorage.js
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const storeNotes = async notes => {

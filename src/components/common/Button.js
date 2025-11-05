@@ -1,20 +1,22 @@
-import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
 import AppColors from '../../utils/AppColors';
 
-const Button = ({title, onPress}) => {
+const Button = ({ title, onPress }) => {
   return (
     <TouchableOpacity
       activeOpacity={1}
       onPress={onPress}
-      style={styles.btnWrapper}>
+      style={styles.btnWrapper}
+    >
       <Text
         style={{
           color: AppColors.Enable_Text_Color,
           fontSize: 16,
           textTransform: 'uppercase',
           fontWeight: '400',
-        }}>
+        }}
+      >
         {title}
       </Text>
       <View style={styles.topleft} />
@@ -44,7 +46,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: -24,
     top: -10,
-    transform: [{rotate: '-45deg'}],
+    transform: [{ rotate: '-45deg' }],
   },
   bottomright: {
     backgroundColor: AppColors.Disable_Input_Background,
@@ -53,6 +55,6 @@ const styles = StyleSheet.create({
     position: 'absolute',
     right: -24,
     bottom: -10,
-    transform: [{rotate: '-45deg'}],
+    transform: [{ rotate: '-45deg' }],
   },
 });

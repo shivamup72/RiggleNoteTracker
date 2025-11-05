@@ -1,4 +1,4 @@
-import React, {createContext, useReducer, useEffect} from 'react';
+import React, { createContext, useReducer, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 const NoteContext = createContext();
 
@@ -19,7 +19,7 @@ const noteReducer = (state, action) => {
   }
 };
 
-export const NoteProvider = ({children}) => {
+export const NoteProvider = ({ children }) => {
   const [notes, dispatch] = useReducer(noteReducer, []);
 
   useEffect(() => {
@@ -27,7 +27,7 @@ export const NoteProvider = ({children}) => {
       try {
         const storedNotes = await AsyncStorage.getItem('notes');
         if (storedNotes) {
-          dispatch({type: 'SET_NOTES', payload: JSON.parse(storedNotes)});
+          dispatch({ type: 'SET_NOTES', payload: JSON.parse(storedNotes) });
         }
       } catch (error) {
         console.error('Failed to load notes from storage:', error);
@@ -50,19 +50,19 @@ export const NoteProvider = ({children}) => {
   }, [notes]);
 
   const addNote = note => {
-    dispatch({type: 'ADD_NOTE', payload: note});
+    dispatch({ type: 'ADD_NOTE', payload: note });
   };
 
   const editNote = note => {
-    dispatch({type: 'EDIT_NOTE', payload: note});
+    dispatch({ type: 'EDIT_NOTE', payload: note });
   };
 
   const deleteNote = id => {
-    dispatch({type: 'DELETE_NOTE', payload: id});
+    dispatch({ type: 'DELETE_NOTE', payload: id });
   };
 
   return (
-    <NoteContext.Provider value={{notes, addNote, editNote, deleteNote}}>
+    <NoteContext.Provider value={{ notes, addNote, editNote, deleteNote }}>
       {children}
     </NoteContext.Provider>
   );
